@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Виртуальное окружение
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Данные и результаты запусков
+runs/
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tiff
+*.mp4
+*.avi
+!test_images/  # если есть тестовые изображения, которые нужно хранить в репо
+
+# Модели (большие бинарные файлы)
+yolo11n.onnx
+*.pt
+*.pth
+*.weights
+*.h5
+*.pb
+*.tflite
+*.engine
+*.trt
+
+# Данные для обучения
+datasets/
+data/
+train/
+val/
+test/
+resources/**/*.jpg
+resources/**/*.png
+resources/**/*.txt
+
+# Логи
+*.log
+logs/
+tensorboard/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Файлы конфигурации с чувствительными данными
+.env
+*.env.local
+config.local.py
+
+# OS
+Thumbs.db
+Desktop.ini
