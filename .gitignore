@@ -34,7 +34,6 @@ runs/
 
 # Модели (большие бинарные файлы)
 yolo11n.onnx
-*.pt
 *.pth
 *.weights
 *.h5

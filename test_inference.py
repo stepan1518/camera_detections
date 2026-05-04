@@ -1,6 +1,6 @@
 import json, os
 
-base = "/home/steppp1518/Projects/7_sem/Traffic Light-Folder- camera_captures.coco"
+base = "./dataset"
 
 for split in ["train", "valid", "test"]:
     json_path = os.path.join(base, split, "_annotations.coco.json")
