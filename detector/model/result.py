@@ -8,9 +8,9 @@ class UUIDGenerator:
         return str(uuid.uuid7())
 
 class DetectionResult:
-    def __init__(self, object_type: str, conf: float, data: dict = None):
+    def __init__(self, object_type: str, conf: float, data: dict = None, timestamp = datetime.now().isoformat()):
         self.id = UUIDGenerator.generate()
-        self.timestamp = datetime.now().isoformat()
+        self.timestamp = timestamp
         self.object_type = object_type
         self.conf = round(conf, 4)
         self.data = data or {}

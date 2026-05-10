@@ -2,9 +2,10 @@ import cv2
 import numpy as np
 from .base import DetectionStrategy
 from ..model import DetectionResult, TrafficLightColor
+import datetime
 
 class TrafficLightStrategy(DetectionStrategy):
-    def process(self, crop_bgr, box, conf, image) -> DetectionResult:
+    def process(self, crop_bgr, box, conf, image, mtime) -> DetectionResult:
         color = self._get_color(crop_bgr)
         x1, y1, x2, y2 = box
 
@@ -12,10 +13,13 @@ class TrafficLightStrategy(DetectionStrategy):
         cv2.putText(image, color.get_name(), (x1, y1 - 10),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 255, 0), 2)
 
+        iso_time = datetime.datetime.fromtimestamp(mtime).isoformat()
+
         return DetectionResult(
             object_type="traffic_light",
             conf=conf,
-            data={"color": color.get_name()}
+            data={"color": color.get_name()},
+            timestamp=iso_time
         )
 
     def _get_color(self, crop_bgr):

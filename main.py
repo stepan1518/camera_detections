@@ -151,7 +151,7 @@ while True:
                             continue
 
                         result = processor.process_detection(
-                            class_name, crop, (x1, y1, x2, y2), conf, img
+                            class_name, crop, (x1, y1, x2, y2), conf, img, mtime
                         )
                         kafka.send(KAFKA_TOPIC, result)
 

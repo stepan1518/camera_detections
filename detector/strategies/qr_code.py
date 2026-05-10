@@ -3,7 +3,7 @@ from .base import DetectionStrategy
 from ..model import DetectionResult
 
 class QRCodeStrategy(DetectionStrategy):
-    def process(self, crop_bgr, box, conf, image) -> DetectionResult:
+    def process(self, crop_bgr, box, conf, image, mtime) -> DetectionResult:
         x1, y1, x2, y2 = box
 
         qr_detector = cv2.QRCodeDetector()

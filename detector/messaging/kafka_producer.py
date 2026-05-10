@@ -1,5 +1,5 @@
-import json
 from confluent_kafka import Producer
+
 from ..model.result import DetectionResult
 
 
@@ -12,10 +12,14 @@ class KafkaProducerService:
             'client.id': client_id,
             'acks': '1',
             'retries': 3,
-            'linger.ms': 5,
+            'linger.ms': 10,
             'compression.type': 'zstd',
-            'queue.buffering.max.messages': 100000,
+            'compression.level': 3,
+            'queue.buffering.max.kbytes': 1048576,
+            'queue.buffering.max.messages': 1000000,
             'message.send.max.retries': 3,
+            'batch.size': 131072,
+            'socket.send.buffer.bytes': 1048576,  # 1 МБ
         })
 
     def send(self, topic: str, result: DetectionResult):
